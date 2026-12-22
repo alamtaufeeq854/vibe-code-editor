@@ -49,11 +49,14 @@ import WebContainerPreview from "@/modules/webcontainers/components/webcontainer
 import { useWebContainer } from "@/modules/webcontainers/hooks/useWebContainer";
 import { findFilePath } from "@/modules/playground/lib";
 import { useAISuggestions } from "@/modules/playground/hooks/useAISuggestion";
+import { AIChatSidePanel } from "@/modules/ai-chat/components/ai-chat-sidebarpanel";
 
 const MainPlaygroundPage = () => {
   const { id } = useParams<{ id: string }>();
 
   const [isPreviewVisible, setIsPreviewVisible] = useState(false);
+
+  const [isChatOpen, setIsChatOpen] = useState(false);
 
   const { playgroundData, templateData, isLoading, error, saveTemplateData } =
     usePlayground(id);
@@ -415,7 +418,13 @@ const MainPlaygroundPage = () => {
                 onToggle={aiSuggestions.toggleEnabled}
                 suggestionLoading={aiSuggestions.isLoading}
               />
-
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setIsChatOpen(true)}>
+                <Bot className="h-4 w-4 mr-2" />
+                Chat
+              </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger
                   render={<Button size="sm" variant="outline" />}>
@@ -540,6 +549,10 @@ const MainPlaygroundPage = () => {
           )}
         </div>
       </SidebarInset>
+      <AIChatSidePanel
+        isOpen={isChatOpen}
+        onClose={() => setIsChatOpen(false)}
+      />
     </TooltipProvider>
   );
 };
