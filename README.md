@@ -4,7 +4,7 @@ A browser-based AI code editor with an integrated coding assistant powered by Co
 
 ## Demo
 
-**YouTube:** [Watch Project Demo](YOUR_YOUTUBE_VIDEO_LINK)
+**YouTube:** [Watch Project Demo](https://youtu.be/gWq9nNvf7fk?si=9GLYd6RkrLNh1fM2)
 
 ## Features
 
